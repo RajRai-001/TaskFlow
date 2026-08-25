@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaskFlow - Productivity Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+    <div class="brand">
+        <div class="brand-icon">✓</div>
+        <div>
+            <h2>TaskFlow</h2>
+            <p>Plan. Focus. Achieve.</p>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+        <button class="nav-item active" data-page="dashboard"><span>🏠</span>Dashboard</button>
+        <button class="nav-item" data-page="tasks"><span>📋</span>All Tasks</button>
+        <button class="nav-item" data-page="today"><span>📅</span>Today</button>
+        <button class="nav-item" data-page="upcoming"><span>🗓️</span>Upcoming</button>
+        <button class="nav-item" data-page="completed"><span>✅</span>Completed</button>
+        <button class="nav-item" data-page="high"><span>🚩</span>High Priority</button>
+        <button class="nav-item" data-page="overdue"><span>⏰</span>Overdue</button>
+        <button class="nav-item" data-page="categories"><span>📁</span>Categories</button>
+        <button class="nav-item" data-page="statistics"><span>📊</span>Statistics</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <button class="nav-item" id="themeButton">
+            <span id="themeIcon">☀️</span>
+            <span id="themeText">Light Mode</span>
+        </button>
+        <button class="nav-item" id="settingsButton"><span>⚙️</span>Settings</button>
+    </div>
+
+    <div class="profile">
+        <div class="profile-avatar">👨‍💻</div>
+        <div class="profile-info">
+            <strong>TaskFlow User</strong>
+            <small>Stay productive! 🚀</small>
+        </div>
+    </div>
+</aside>
+
+
+
+<main class="main">
+<header class="header">
+    <div class="header-left">
+        <button class="mobile-menu" id="mobileMenu">☰</button>
+        <div>
+            <p class="header-date" id="headerDate"></p>
+            <h1 id="pageTitle">Dashboard</h1>
+        </div>
+    </div>
+    <div class="header-actions">
+        
+        <button class="notification-btn">
+    🔔
+    <span id="notificationBadge"></span>
+    </button>
+        <button class="new-task-button" id="newTaskButton">＋ New Task</button>
+    </div>
+</header>
+
+<section id="dashboardPage" class="page">
+    <!-- Good Morning -->
+<div class="morning-section">
+
+    <div class="morning-content">
+
+        <div class="morning-text">
+
+            <small id="morningDate"></small>
+
+            <h2 id="greeting">
+                Good Morning 👋
+            </h2>
+
+            <p id="greetingSubtitle">
+                Let's make today productive.
+            </p>
+
+        </div>
+
+        <div class="morning-progress">
+
+            <div class="morning-progress-circle">
+                <span id="morningPercent">0%</span>
+            </div>
+
+            <small>Completed</small>
+
+        </div>
+
+    </div>
+
+</div>
+    <div class="summary-grid">
+        <div class="summary-card">
+            <div class="summary-icon purple">📋</div>
+            <div><p>Total Tasks</p><h2 id="totalTasks">0</h2><small class="positive">↑ All tasks</small></div>
+        </div>
+        <div class="summary-card">
+            <div class="summary-icon green">✓</div>
+            <div><p>Completed</p><h2 id="completedTasks">0</h2><small class="positive">↑ Finished</small></div>
+        </div>
+        <div class="summary-card">
+            <div class="summary-icon orange">⌛</div>
+            <div><p>Pending</p><h2 id="pendingTasks">0</h2><small class="warning">↓ Remaining</small></div>
+        </div>
+        <div class="summary-card">
+            <div class="summary-icon red">!</div>
+            <div><p>Overdue</p><h2 id="overdueTasks">0</h2><small class="danger-text">View overdue tasks</small></div>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="dashboard-left">
+            <div class="dashboard-card progress-card">
+                <div class="card-title">
+                    <div><h2>Today's Progress</h2><p>Keep moving forward</p></div>
+                    <strong id="progressNumber">0%</strong>
+                </div>
+                <div class="progress-content">
+                    <div class="progress-circle" id="progressCircle">
+                        <div class="progress-circle-inner"><strong id="circlePercent">0%</strong></div>
+                    </div>
+                    <div class="progress-info">
+                        <h3><span id="progressDone">0</span> of <span id="progressTotal">0</span> tasks completed</h3>
+                        <div class="progress-bar"><div id="progressBar" class="progress-fill"></div></div>
+                        <p id="progressMessage">Start completing tasks to build momentum.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-card streak-card">
+                <div class="streak-header">
+                    <div><h2>🔥 Streak</h2><p>Consistency is the secret.</p></div>
+                    <span class="streak-badge">Keep going!</span>
+                </div>
+                <div class="streak-content">
+                    <div><strong id="currentStreak">0</strong><span>Current Streak</span></div>
+                    <div><strong id="bestStreak">0</strong><span>Best Streak</span></div>
+                </div>
+                <div class="streak-days" id="streakDays"></div>
+            </div>
+
+            <div class="dashboard-card weekly-card">
+                <div class="card-title">
+                    <div><h2>Weekly Activity</h2><p>Completed tasks this week</p></div>
+                    <select id="weekSelect"><option>This Week</option><option>Last Week</option></select>
+                </div>
+                <div class="weekly-chart" id="weeklyChart"></div>
+            </div>
+
+            <div class="dashboard-card recent-card">
+                <div class="card-title">
+                    <div><h2>Recent Tasks</h2><p>Your latest tasks</p></div>
+                    <button class="view-link" id="viewAllTasks">View all tasks →</button>
+                </div>
+                <div id="recentTasks"></div>
+            </div>
+        </div>
+
+        <div class="dashboard-right">
+            <div class="dashboard-card upcoming-card">
+                <div class="card-title">
+                    <h2>Upcoming Tasks</h2>
+                    <button class="view-link" data-page-link="upcoming">View all</button>
+                </div>
+                <div id="upcomingTasks"></div>
+            </div>
+
+            <div class="dashboard-card overview-card">
+                <div class="card-title"><h2>Task Overview</h2></div>
+                <div class="donut-container">
+                    <div class="donut" id="priorityDonut">
+                        <div class="donut-center"><strong id="donutTotal">0</strong><span>Tasks</span></div>
+                    </div>
+                    <div class="priority-list">
+                        <div><span class="dot red-dot"></span><span>High Priority</span><strong id="highCount">0</strong></div>
+                        <div><span class="dot orange-dot"></span><span>Medium Priority</span><strong id="mediumCount">0</strong></div>
+                        <div><span class="dot green-dot"></span><span>Low Priority</span><strong id="lowCount">0</strong></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-card quick-card">
+                <div class="card-title"><h2>Quick Actions</h2></div>
+                <div class="quick-grid">
+                    <button id="quickAdd"><span class="quick-purple">＋</span>Add Task</button>
+                    <button id="quickImport"><span class="quick-blue">↓</span>Import Tasks</button>
+                    <button id="quickExport"><span class="quick-green">↑</span>Export Tasks</button>
+                    <button id="quickClear"><span class="quick-red">🗑</span>Clear Completed</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="tasksPage" class="page hidden">
+    <div class="page-card">
+        <div class="page-heading">
+            <div><h2 id="taskPageTitle">All Tasks</h2><p>Manage all your tasks</p></div>
+            <button class="new-task-button" id="taskPageNew">＋ New Task</button>
+        </div>
+        <div class="task-toolbar">
+            <div class="toolbar-search">🔍<input id="taskSearch" placeholder="Search tasks..."></div>
+            <select id="categoryFilter">
+                <option value="all">All Categories</option>
+                <option value="Coding">Coding</option>
+                <option value="Study">Study</option>
+                <option value="Personal">Personal</option>
+                <option value="Work">Work</option>
+                <option value="Other">Other</option>
+            </select>
+            <select id="sortTasks">
+                <option value="newest">Newest</option>
+                <option value="oldest">Oldest</option>
+                <option value="priority">Priority</option>
+                <option value="due">Due Date</option>
+                <option value="alphabetical">A-Z</option>
+            </select>
+        </div>
+        <div class="filter-buttons">
+            <button class="filter-button active" data-filter="all">All</button>
+            <button class="filter-button" data-filter="active">Active</button>
+            <button class="filter-button" data-filter="completed">Completed</button>
+            <button class="filter-button" data-filter="high">High Priority</button>
+            <button class="filter-button" data-filter="overdue">Overdue</button>
+        </div>
+        <div id="allTasksList"></div>
+    </div>
+</section>
+
+<section id="statisticsPage" class="page hidden">
+    <div class="summary-grid">
+        <div class="summary-card"><div class="summary-icon purple">📋</div><div><p>Total Tasks</p><h2 id="statTotal">0</h2></div></div>
+        <div class="summary-card"><div class="summary-icon green">✓</div><div><p>Completed</p><h2 id="statCompleted">0</h2></div></div>
+        <div class="summary-card"><div class="summary-icon orange">%</div><div><p>Completion Rate</p><h2 id="statRate">0%</h2></div></div>
+        <div class="summary-card"><div class="summary-icon red">🔥</div><div><p>Current Streak</p><h2 id="statStreak">0</h2></div></div>
+    </div>
+    <div class="dashboard-card statistics-card">
+        <div class="card-title"><div><h2>Weekly Productivity</h2><p>Your completed tasks over the last 7 days</p></div></div>
+        <div id="statisticsChart" class="statistics-chart weekly-chart"></div>
+    </div>
+</section>
+
+<section id="settingsPage" class="page hidden">
+    <div class="page-card">
+        <div class="page-heading"><div><h2>Settings</h2><p>Manage your TaskFlow application.</p></div></div>
+        <div class="setting-row"><div><strong>Theme</strong><p>Switch between light and dark mode.</p></div><button class="secondary-button" id="settingsTheme">Toggle Theme</button></div>
+        <div class="setting-row"><div><strong>Export Tasks</strong><p>Download all tasks as a JSON file.</p></div><button class="secondary-button" id="exportButton">Export</button></div>
+        <div class="setting-row"><div><strong>Import Tasks</strong><p>Restore tasks from a JSON file.</p></div><label class="secondary-button file-button">Import<input type="file" id="importFile" accept=".json"></label></div>
+        <div class="setting-row"><div><strong>Clear Completed Tasks</strong><p>Remove all completed tasks.</p></div><button class="danger-button" id="clearCompleted">Clear</button></div>
+        <div class="setting-row"><div><strong>Delete All Tasks</strong><p>This will remove every task.</p></div><button class="danger-button" id="deleteAll">Delete All</button></div>
+    </div>
+</section>
+</main>
+</div>
+
+<div class="modal hidden" id="taskModal">
+<div class="modal-box">
+    <div class="modal-header">
+        <div><p class="modal-label">TASK</p><h2 id="modalTitle">Create New Task</h2></div>
+        <button class="modal-close" id="closeModal">×</button>
+    </div>
+
+    <form id="taskForm">
+        <input type="hidden" id="editingTaskId">
+
+        <label>
+            Task Title
+            <input type="text" id="taskTitle" placeholder="e.g. Complete React Project" required>
+        </label>
+
+        <label>
+            Description
+            <textarea id="taskDescription" placeholder="Add some details..." rows="3"></textarea>
+        </label>
+
+        <div class="form-grid">
+            <label>
+                Category
+                <select id="taskCategory">
+                    <option value="Coding">Coding</option>
+                    <option value="Study">Study</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Work">Work</option>
+                    <option value="Other">Other</option>
+                </select>
+            </label>
+
+            <label>
+                Priority
+                <select id="taskPriority">
+                    <option value="high">High</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="low">Low</option>
+                </select>
+            </label>
+        </div>
+
+        <div class="form-grid">
+            <label>Due Date<input type="date" id="taskDueDate"></label>
+            <label>Due Time<input type="time" id="taskDueTime"></label>
+        </div>
+
+        <label>
+            Tags
+            <input type="text" id="taskTags" placeholder="react, javascript, college">
+        </label>
+
+        <div class="subtask-section">
+            <div class="subtask-heading">
+                <strong>Subtasks</strong>
+                <button type="button" id="addSubtask">＋ Add</button>
+            </div>
+            <div id="subtaskContainer"></div>
+        </div>
+
+        <div class="modal-actions">
+            <button type="button" class="secondary-button" id="cancelModal">Cancel</button>
+            <button type="submit" class="new-task-button">Save Task</button>
+        </div>
+    </form>
+</div>
+</div>
+
+<input type="file" id="hiddenImport" accept=".json" hidden>
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
